@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "macros.html" import select, input, picture, tag %}
+{% block title %}Browse{% endblock %}
+{% block content %}
+<div class="intro">
+  <div>
+    <h1>Decorations deserve a second party</h1>
+    <p>Borrow, swap or pick up free event decor from people near you. List what is sitting in your storeroom.</p>
+  </div>
+  <a class="btn accent" href="{{ url_for('add_item') }}">List a decoration</a>
+</div>
+<form class="filters" method="get">
+  {{ input("text", "Search", filters.text, placeholder="Fairy lights, stage, vase", maxlength=80) }}
+  {{ input("city", "City", filters.city, placeholder="Any city", maxlength=40) }}
+  {{ select("category", "Category", CATEGORIES, filters.category, "All") }}
+  {{ select("event", "Event", EVENTS, filters.event, "All") }}
+  {{ select("mode", "Type", MODES, filters.mode, "All") }}
+  <button class="btn">Search</button>
+</form>
+<p class="muted">{{ items|length }} available{% if filters.values()|select|list %} for this search. <a href="{{ url_for('home') }}">Clear search</a>{% endif %}</p>
+{% if items %}
+<ul class="grid">
+  {% for item in items %}
+  <li class="card">
+    {{ picture(item) }}
+    <div class="body">
+      {{ tag(item.mode) }}
+      <h2><a href="{{ url_for('item_page', item_id=item.id) }}">{{ item.title }}</a></h2>
+      <p class="muted">{{ item.city }}, {{ item.condition|lower }}, quantity {{ item.quantity }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="panel empty"><h2>Nothing here yet</h2><p>Try a different search, or list the first decoration yourself.</p></div>
+{% endif %}
+{% endblock %}

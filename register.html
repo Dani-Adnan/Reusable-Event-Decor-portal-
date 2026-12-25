@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, input %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="narrow small">
+  <h1>Create an account</h1>
+  <form class="panel stack" method="post">
+    {{ csrf(csrf_token) }}
+    {{ input("name", "Name", form.name, required=true, maxlength=60, autocomplete="name") }}
+    {{ input("email", "Email", form.email, "email", required=true, maxlength=120, autocomplete="email") }}
+    {{ input("phone", "Phone", form.phone, "tel", required=true, placeholder="0300 1234567", autocomplete="tel") }}
+    {{ input("city", "City", form.city, required=true, maxlength=40) }}
+    {{ input("password", "Password (8 characters or more)", "", "password", required=true, minlength=8, maxlength=128, autocomplete="new-password") }}
+    {{ input("confirm", "Password again", "", "password", required=true, maxlength=128, autocomplete="new-password") }}
+    <p class="muted">Your phone and email are shown only to people you exchange with.</p>
+    <button class="btn accent">Create account</button>
+  </form>
+</div>
+{% endblock %}

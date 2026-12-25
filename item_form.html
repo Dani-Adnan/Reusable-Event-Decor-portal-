@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, input, select %}
+{% set heading = "Edit decoration" if item else "List a decoration" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>{{ heading }}</h1>
+  <form class="panel stack" method="post" enctype="multipart/form-data">
+    {{ csrf(csrf_token) }}
+    {{ input("title", "Title", form.title, required=true, minlength=3, maxlength=80, placeholder="Example: 10 strings of fairy lights") }}
+    <div class="two">
+      {{ select("mode", "How do you want to share it?", MODES, form.mode) }}
+      {{ select("category", "Category", CATEGORIES, form.category) }}
+      {{ select("event", "Good for", EVENTS, form.event) }}
+      {{ select("condition", "Condition", CONDITIONS, form.condition) }}
+      {{ input("quantity", "Quantity", form.quantity, "number", min=1, max=999, required=true) }}
+      {{ input("city", "City", form.city, required=true, maxlength=40) }}
+    </div>
+    <label>Description (optional)<textarea name="description" rows="4" maxlength="600">{{ form.description }}</textarea></label>
+    <label>Photo (optional, JPG, PNG or WebP, up to 6 MB)
+      <input type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+    </label>
+    {% if item %}<p class="muted">If you change how you share it, waiting requests are declined.{% if item.photo %} Leave the photo empty to keep the current one.{% endif %}</p>{% endif %}
+    <button class="btn accent">{{ "Save changes" if item else "List it" }}</button>
+  </form>
+</div>
+{% endblock %}

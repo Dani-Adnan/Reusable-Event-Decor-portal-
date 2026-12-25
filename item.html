@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, input, picture, tag %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('home') }}">Back to all decorations</a></p>
+<div class="detail">
+  <div class="panel flush">{{ picture(item) }}</div>
+  <div>
+    {{ tag(item.mode) }} {% if item.status != 'Available' %}{{ tag(item.status) }}{% endif %}
+    <h1>{{ item.title }}</h1>
+    {% if item.description %}<p class="pre">{{ item.description }}</p>{% endif %}
+    <dl>
+      <div><dt>Category</dt><dd>{{ item.category }}</dd></div>
+      <div><dt>Good for</dt><dd>{{ item.event }}</dd></div>
+      <div><dt>Condition</dt><dd>{{ item.condition }}</dd></div>
+      <div><dt>Quantity</dt><dd>{{ item.quantity }}</dd></div>
+      <div><dt>City</dt><dd>{{ item.city }}</dd></div>
+      <div><dt>Listed by</dt><dd>{{ item.owner_name }}</dd></div>
+    </dl>
+    {% if mine %}
+      {% if item.status == 'Available' %}<a class="btn" href="{{ url_for('edit_item', item_id=item.id) }}">Edit item</a>{% endif %}
+      <a class="btn plain" href="{{ url_for('my_items') }}">My items</a>
+    {% elif item.status != 'Available' %}
+      <p class="panel">This item is not available right now.</p>
+    {% elif not user %}
+      <a class="btn accent" href="{{ url_for('login') }}">Log in to ask for this</a>
+    {% elif asked %}
+      <p class="panel">You have asked for this item. <a href="{{ url_for('requests_page') }}#sent">See your request</a></p>
+    {% elif item.mode == 'Swap' and not offers %}
+      <p class="panel">The owner wants to swap. <a href="{{ url_for('add_item') }}">List an item of your own</a> to make an offer.</p>
+    {% else %}
+    <form class="panel stack" method="post" action="{{ url_for('send_request', item_id=item.id) }}">
+      {{ csrf(csrf_token) }}
+      <h2>{{ {'Borrow': 'Ask to borrow', 'Swap': 'Offer a swap', 'Free': 'Ask for this item'}[item.mode] }}</h2>
+      {% if item.mode == 'Borrow' %}
+      <div class="two">
+        {{ input("start_date", "From", type="date", min=today, required=true) }}
+        {{ input("end_date", "Return by", type="date", min=today, required=true) }}
+      </div>
+      {% elif item.mode == 'Swap' %}
+      <label>Your item to offer
+        <select name="offered">{% for o in offers %}<option value="{{ o.id }}">{{ o.title }}</option>{% endfor %}</select>
+      </label>
+      {% endif %}
+      <label>Message (optional)<textarea name="message" rows="3" maxlength="300"></textarea></label>
+      <p class="muted">Your phone number and email are shown to the owner only if they accept.</p>
+      <button class="btn accent">Send request</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

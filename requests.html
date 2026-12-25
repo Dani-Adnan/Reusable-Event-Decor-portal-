@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, picture, tag %}
+{% block title %}Requests{% endblock %}
+
+{% macro act(r, action, text, style="") %}
+<form method="post" action="{{ url_for('answer_request', request_id=r.id, action=action) }}">{{ csrf(csrf_token) }}<button class="btn {{ style }}">{{ text }}</button></form>
+{% endmacro %}
+
+{% macro show(r, received) %}
+<article class="panel row">
+  {{ picture(r) }}
+  <div class="grow">
+    {{ tag(r.mode) }} {{ tag(r.status) }}
+    <h3><a href="{{ url_for('item_page', item_id=r.item_id) }}">{{ r.title }}</a></h3>
+    <p>{% if received %}{{ r.requester_name }} from {{ r.requester_city }}{% else %}Owner: {{ r.owner_name }}{% endif %}
+      {%- if r.start_date %}, {{ r.start_date }} to {{ r.end_date }}{% endif %}
+      {%- if r.mode == 'Swap' %}, offering {{ r.offered_title or 'a deleted item' }}{% endif %}</p>
+    {% if r.message %}<p class="pre quote">{{ r.message }}</p>{% endif %}
+    {% if r.status == 'Accepted' %}
+    <p class="contact">Contact {{ r.requester_name if received else r.owner_name }}:
+      <b>{{ r.requester_phone if received else r.owner_phone }}</b>, {{ r.requester_email if received else r.owner_email }}</p>
+    {% endif %}
+  </div>
+  <div class="actions">
+    {% if received and r.status == 'Pending' %}{{ act(r, "accept", "Accept", "accent") }}{{ act(r, "decline", "Decline", "plain") }}
+    {% elif r.status == 'Accepted' %}
+      {% if received %}{{ act(r, "complete", "Mark returned" if r.mode == 'Borrow' else "Mark handed over", "accent") }}{% endif %}
+      {{ act(r, "cancel", "Cancel", "plain") }}
+    {% elif r.status == 'Pending' %}{{ act(r, "cancel", "Cancel", "plain") }}{% endif %}
+  </div>
+</article>
+{% endmacro %}
+
+{% block content %}
+<h1>Requests</h1>
+<h2>For my items</h2>
+{% for r in received %}{{ show(r, true) }}{% else %}<p class="panel muted">No one has asked for your items yet.</p>{% endfor %}
+<h2 id="sent">Sent by me</h2>
+{% for r in sent %}{{ show(r, false) }}{% else %}<p class="panel muted">You have not asked for anything yet. <a href="{{ url_for('home') }}">Browse decorations</a></p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, picture, tag %}
+{% block title %}My items{% endblock %}
+{% block content %}
+<div class="intro"><h1>My items</h1><a class="btn accent" href="{{ url_for('add_item') }}">List a decoration</a></div>
+{% for item in items %}
+<article class="panel row">
+  {{ picture(item) }}
+  <div class="grow">
+    {{ tag(item.mode) }} {{ tag(item.status) }}
+    <h2><a href="{{ url_for('item_page', item_id=item.id) }}">{{ item.title }}</a></h2>
+    <p class="muted">Quantity {{ item.quantity }}, listed {{ item.date_added }}</p>
+  </div>
+  <div class="actions">
+    {% if item.status == 'Available' %}<a class="btn" href="{{ url_for('edit_item', item_id=item.id) }}">Edit</a>{% endif %}
+    {% if item.status != 'Reserved' %}
+    <details class="confirm"><summary class="btn plain">Delete</summary>
+      <form method="post" action="{{ url_for('delete_item', item_id=item.id) }}">{{ csrf(csrf_token) }}
+        <p>Delete this item and its requests? This cannot be undone.</p><button class="btn danger">Yes, delete</button></form>
+    </details>
+    {% endif %}
+  </div>
+</article>
+{% else %}
+<div class="panel empty"><h2>You have not listed anything</h2><p>Lights, vases, backdrops: anything reusable is welcome.</p></div>
+{% endfor %}
+{% endblock %}

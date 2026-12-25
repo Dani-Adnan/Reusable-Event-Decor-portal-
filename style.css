@@ -1,0 +1,77 @@
+/* Colours are kept here. Change one and it changes on every page. */
+:root {
+  --bg: #f3f6f4; --card: #fff; --ink: #1d2b26; --muted: #52635c; --line: #cdd8d2;
+  --green: #0f4a3c; --green-dark: #0a352b; --pink: #b0175c; --pink-dark: #8a1048;
+  --gold: #f5b321; --danger: #a8231b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .4em; text-wrap: balance; overflow-wrap: anywhere; }
+h1 { font-size: 2rem; } h2 { font-size: 1.2rem; } h3 { font-size: 1.1rem; }
+p { margin: 0 0 .7em; overflow-wrap: anywhere; }
+a { color: var(--pink); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+main { padding-top: 26px !important; padding-bottom: 60px !important; }
+.muted { color: var(--muted); font-size: .94rem; }
+.pre { white-space: pre-line; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Header with a marigold garland hanging under it */
+header { background: var(--green); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-top: 12px; padding-bottom: 12px; }
+.brand { color: #fff; font-size: 1.35rem; font-weight: 700; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 -10px; }
+nav a, .linklike { color: #fff; text-decoration: none; padding: 7px 10px; border-radius: 6px; font: inherit; background: none; border: 0; cursor: pointer; }
+nav a:hover, .linklike:hover { background: var(--green-dark); }
+nav a[aria-current] { box-shadow: inset 0 -3px var(--gold); border-radius: 0; }
+.count { background: var(--gold); color: var(--ink); border-radius: 10px; padding: 1px 8px; font-size: .85rem; }
+.garland { height: 38px; background: var(--bg) url(garland.svg) repeat-x center top; }
+
+.intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+.intro p { max-width: 60ch; margin: 0; }
+.btn { display: inline-block; min-height: 42px; padding: 9px 18px; border: 1px solid transparent; border-radius: 8px; background: var(--green); color: #fff; font: inherit; font-weight: 600; line-height: 1.4; text-decoration: none; text-align: center; cursor: pointer; }
+.btn:hover { background: var(--green-dark); }
+.btn.accent { background: var(--pink); } .btn.accent:hover { background: var(--pink-dark); }
+.btn.danger { background: var(--danger); }
+.btn.plain { background: #fff; color: var(--ink); border-color: #7d8f87; } .btn.plain:hover { background: var(--bg); }
+
+label { display: block; font-weight: 600; font-size: .94rem; }
+input, select, textarea { display: block; width: 100%; min-height: 42px; margin-top: 4px; padding: 8px 10px; border: 1px solid #7d8f87; border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-weight: 400; }
+.filters { display: grid; grid-template-columns: 2fr repeat(4, 1fr) auto; gap: 12px; align-items: end; margin-bottom: 16px; }
+.stack > * { margin-bottom: 14px; } .stack > :last-child { margin-bottom: 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+.narrow { max-width: 680px; margin: 0 auto; } .narrow.small { max-width: 440px; }
+
+.panel, .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.panel { padding: 18px; margin: 0 0 14px; } .flush { padding: 0; overflow: hidden; }
+.empty { text-align: center; padding: 44px 18px; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.card { position: relative; overflow: hidden; } .card:hover { border-color: var(--pink); }
+.card h2 { margin: 8px 0 4px; } .card h2 a { color: inherit; text-decoration: none; }
+.card h2 a::after { content: ""; position: absolute; inset: 0; }        /* whole card is clickable */
+.card .body { padding: 14px; } .card p { margin: 0; }
+.pic { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #dfe9e4; }
+
+.tag { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: .84rem; font-weight: 600; background: #e2e9e5; color: var(--ink); }
+.tag.borrow { background: #d5e8f5; color: #0e4268; } .tag.swap { background: #fdebc0; color: #5f4100; } .tag.free { background: #f9d9e7; color: #7c0d40; }
+.tag.available, .tag.accepted, .tag.completed { background: #d3ecdd; color: #0b4a2c; }
+.tag.pending, .tag.reserved { background: #fdebc0; color: #5f4100; }
+
+.detail { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; } .detail h1 { margin-top: 8px; }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin: 0 0 20px; }
+dt { color: var(--muted); font-size: .88rem; } dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+.row { display: flex; gap: 16px; align-items: flex-start; } .row .pic { width: 120px; flex: none; border-radius: 8px; }
+.grow { flex: 1; min-width: 0; } .row h2, .row h3 { margin: 6px 0 4px; } .row p { margin-bottom: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: flex-start; }
+.quote { background: var(--bg); padding: 8px 12px; border-radius: 8px; }
+.contact { background: #d3ecdd; padding: 8px 12px; border-radius: 8px; }
+.confirm summary { list-style: none; } .confirm summary::-webkit-details-marker { display: none; }
+.confirm form { margin-top: 8px; max-width: 210px; }
+
+.flash { padding: 11px 16px; border-radius: 8px; background: #d5e8f5; color: #0e4268; }
+.flash.success { background: #d3ecdd; color: #0b4a2c; } .flash.error { background: #fadcd9; color: #7a1711; }
+
+@media (max-width: 860px) { .filters { grid-template-columns: 1fr 1fr; } .filters label:first-child, .filters .btn { grid-column: 1 / -1; } .detail { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { nav { gap: 0; margin: 0 -7px; } nav a, .linklike { padding: 7px; font-size: .94rem; } h1 { font-size: 1.6rem; } .row { flex-wrap: wrap; } .row .pic { width: 84px; } .actions { width: 100%; justify-content: flex-start; } }

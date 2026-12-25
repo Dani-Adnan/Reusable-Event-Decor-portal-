@@ -1,0 +1,36 @@
+{% from "macros.html" import csrf %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | Decor Exchange</title>
+  <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="{{ url_for('home') }}">Decor Exchange</a>
+      <nav aria-label="Main">
+        <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Browse</a>
+        {% if user %}
+        <a href="{{ url_for('my_items') }}" {% if request.endpoint == 'my_items' %}aria-current="page"{% endif %}>My items</a>
+        <a href="{{ url_for('requests_page') }}" {% if request.endpoint == 'requests_page' %}aria-current="page"{% endif %}>Requests{% if pending %} <b class="count">{{ pending }}<span class="sr"> waiting</span></b>{% endif %}</a>
+        <form method="post" action="{{ url_for('logout') }}">{{ csrf(csrf_token) }}<button class="linklike">Log out</button></form>
+        {% else %}
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+    <div class="garland" aria-hidden="true"></div>
+  </header>
+  <main class="wrap">
+    {% for kind, message in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ kind }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

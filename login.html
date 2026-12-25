@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, input %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="narrow small">
+  <h1>Log in</h1>
+  <form class="panel stack" method="post">
+    {{ csrf(csrf_token) }}
+    {{ input("email", "Email", form.email, "email", required=true, autocomplete="email") }}
+    {{ input("password", "Password", "", "password", required=true, autocomplete="current-password") }}
+    <button class="btn accent">Log in</button>
+    <p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </form>
+</div>
+{% endblock %}

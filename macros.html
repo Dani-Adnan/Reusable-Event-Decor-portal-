@@ -1,0 +1,26 @@
+{% macro csrf(token) %}<input type="hidden" name="csrf" value="{{ token() }}">{% endmacro %}
+
+{% macro select(name, title, options, value="", empty=None) %}
+<label>{{ title }}
+  <select name="{{ name }}">
+    {% if empty is not none %}<option value="">{{ empty }}</option>{% endif %}
+    {% for o in options %}<option {% if o == value %}selected{% endif %}>{{ o }}</option>{% endfor %}
+  </select>
+</label>
+{% endmacro %}
+
+{% macro input(name, title, value="", type="text") %}
+<label>{{ title }}
+  <input name="{{ name }}" type="{{ type }}" value="{{ value }}" {{ kwargs|xmlattr }}>
+</label>
+{% endmacro %}
+
+{% macro picture(item) %}
+{% if item.photo %}
+<img class="pic" src="{{ url_for('photo', name=item.photo) }}" alt="Photo of {{ item.title }}">
+{% else %}
+<img class="pic drawn" src="{{ url_for('static', filename='art/' ~ item.category|lower|replace(' ', '-') ~ '.svg') }}" alt="">
+{% endif %}
+{% endmacro %}
+
+{% macro tag(text) %}<span class="tag {{ text|lower }}">{{ text }}</span>{% endmacro %}
